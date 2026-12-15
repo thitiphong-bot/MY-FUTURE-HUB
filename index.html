@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769e0">
+<meta name="description" content="MY FUTURE HUB Student Portfolio">
+<title>MY FUTURE HUB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #183153;
+}
+header {
+  background: linear-gradient(135deg,#1769e0,#55a5ff);
+  color: white;
+  padding: 30px 20px;
+  border-radius: 0 0 25px 25px;
+}
+header h1 {
+  margin: 0 0 8px;
+}
+main {
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 15px 0;
+  box-shadow: 0 3px 12px #0000000c;
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+button {
+  border: 0;
+  background: #e8f1ff;
+  color: #1769e0;
+  padding: 18px 8px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd8e8;
+  border-radius: 9px;
+  margin: 8px 0;
+}
+.primary {
+  background: #1769e0;
+  color: white;
+  width: 100%;
+}
+.item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>MY FUTURE HUB</h1>
+  <p>พื้นที่เก็บผลงาน สู่อนาคตของฉัน</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>ยินดีต้อนรับ 👋</h2>
+    <p>จัดเก็บผลงานและเตรียม Portfolio เข้ามหาวิทยาลัย</p>
+  </section>
+
+  <section class="card">
+    <h3>เมนูหลัก</h3>
+    <div class="menu">
+      <button onclick="showForm('ข้อมูลส่วนตัว')">👤 ข้อมูลส่วนตัว</button>
+      <button onclick="showForm('ผลงาน')">📁 ผลงาน</button>
+      <button onclick="showForm('เกียรติบัตร')">🏆 เกียรติบัตร</button>
+      <button onclick="showForm('กิจกรรม')">🎓 กิจกรรม</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 id="formTitle">เพิ่มข้อมูล</h3>
+    <input id="entry" placeholder="กรอกข้อมูลที่ต้องการบันทึก">
+    <button class="primary" onclick="saveEntry()">บันทึกข้อมูล</button>
+  </section>
+
+  <section class="card">
+    <h3>ข้อมูลที่บันทึกไว้</h3>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+let currentCategory = "ข้อมูลส่วนตัว";
+
+function showForm(category) {
+  currentCategory = category;
+  document.getElementById("formTitle").textContent =
+    "เพิ่ม" + category;
+}
+
+function saveEntry() {
+  const input = document.getElementById("entry");
+  const value = input.value.trim();
+
+  if (!value) {
+    alert("กรุณากรอกข้อมูลก่อน");
+    return;
+  }
+
+  const entries = JSON.parse(
+    localStorage.getItem("futureHub") || "[]"
+  );
+
+  entries.push({
+    category: currentCategory,
+    value: value
+  });
+
+  localStorage.setItem("futureHub", JSON.stringify(entries));
+  input.value = "";
+  renderList();
+}
+
+function renderList() {
+  const entries = JSON.parse(
+    localStorage.getItem("futureHub") || "[]"
+  );
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  entries.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = item.category + " : " + item.value;
+    list.appendChild(div);
+  });
+}
+
+renderList();
+</script>
+</body>
+</html>
