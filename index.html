@@ -3,257 +3,664 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1769e0">
-<meta name="description" content="MY FUTURE HUB Student Portfolio">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="MY FUTURE HUB - Student Portfolio">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>MY FUTURE HUB</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+ --bg:#080d1c;
+ --panel:#111a30;
+ --blue:#477bff;
+ --purple:#925bff;
+ --text:#f4f6ff;
+ --muted:#9aa8c5;
+ --border:#263450;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f5fb;
-  color:#183153;
+ font-family:'Kanit',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
 }
-header{
-  background:linear-gradient(135deg,#1255c5,#55a5ff);
-  color:white;
-  padding:28px 20px;
-  border-radius:0 0 25px 25px;
-}
-header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
-main{max-width:750px;margin:auto;padding:18px}
-.card{
-  background:white;
-  padding:20px;
-  border-radius:17px;
-  margin-bottom:17px;
-  box-shadow:0 4px 15px #17345c12;
-}
-.menu{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.menu button{
-  background:#eaf2ff;
-  color:#1769e0;
-  border:0;
-  padding:20px 8px;
-  border-radius:13px;
-  font-size:15px;
-  font-weight:bold;
-}
+
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-button:active{transform:scale(.98)}
-input,textarea{
-  width:100%;
-  padding:13px;
-  border:1px solid #d6dfed;
-  border-radius:10px;
-  margin:7px 0 12px;
-  font:inherit;
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 7%;
+ border-bottom:1px solid var(--border);
+ background:#0c1427;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-textarea{min-height:85px;resize:vertical}
-.primary{
-  background:#1769e0;
-  color:white;
-  border:0;
-  padding:13px;
-  width:100%;
-  border-radius:10px;
-  font-size:16px;
-  font-weight:bold;
+
+.logo{
+ font-size:23px;
+ font-weight:700;
+ background:linear-gradient(90deg,#66a5ff,#bd81ff);
+ background-clip:text;
+ color:transparent;
 }
-.entry{
-  background:#f5f8ff;
-  border:1px solid #e1eaf8;
-  padding:13px;
-  border-radius:11px;
-  margin:10px 0;
-  overflow-wrap:anywhere;
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:35px 20px;
 }
-.entry small{color:#1769e0;font-weight:bold}
-.entry p{white-space:pre-wrap}
-.delete{
-  background:#ffecec;
-  color:#d33;
-  border:0;
-  padding:8px 12px;
-  border-radius:8px;
+
+.hero{
+ padding:35px;
+ border:1px solid #35466b;
+ border-radius:22px;
+ background:linear-gradient(120deg,#172b52,#302052);
+ margin-bottom:25px;
 }
-footer{text-align:center;color:#789;padding:20px}
-.hidden{display:none}
-#status{font-size:13px;color:#547}
+
+.hero h1{font-size:32px;margin-bottom:8px}
+.hero p{color:#c2cce2}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:22px 0;
+}
+
+.stat,.panel,.portfolio-card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:20px;
+}
+
+.stat h2{font-size:27px;color:#8daeff}
+.stat p{color:var(--muted);font-size:14px}
+
+.panel{margin:20px 0}
+.panel h2{margin-bottom:15px}
+
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:7px 0 14px;
+ color:white;
+ background:#0b1428;
+ border:1px solid var(--border);
+ border-radius:10px;
+ outline:none;
+}
+
+input:focus,textarea:focus{
+ border-color:var(--blue);
+}
+
+textarea{min-height:100px;resize:vertical}
+
+.btn{
+ padding:11px 18px;
+ border:0;
+ border-radius:10px;
+ color:white;
+ background:linear-gradient(100deg,var(--blue),var(--purple));
+ font-weight:500;
+}
+
+.btn:hover{opacity:.88}
+.btn.secondary{background:#293751}
+.btn.danger{background:#a52c48}
+.btn.full{width:100%}
+
+.small{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+
+.auth-wrap{
+ max-width:430px;
+ margin:65px auto;
+ padding:25px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:20px;
+}
+
+.auth-wrap h1{text-align:center;margin-bottom:8px}
+.auth-wrap p{text-align:center;color:var(--muted);margin-bottom:20px}
+
+.auth-tabs{
+ display:flex;
+ gap:8px;
+ margin-bottom:18px;
+}
+
+.auth-tabs button{flex:1}
+
+.actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.portfolio-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.portfolio-card h3{margin-bottom:8px}
+.portfolio-card p{color:var(--muted);margin:10px 0}
+.portfolio-card img{
+ width:100%;
+ height:170px;
+ object-fit:cover;
+ border-radius:10px;
+ margin-bottom:12px;
+ background:#202d46;
+}
+
+.badge{
+ display:inline-block;
+ padding:4px 10px;
+ background:#273b68;
+ border-radius:20px;
+ color:#a9c4ff;
+ font-size:12px;
+}
+
+.footer{
+ text-align:center;
+ padding:30px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+#message{
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:12px;
+ display:none;
+ background:#233a59;
+ font-size:14px;
+}
+
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ .portfolio-list{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+ .header{padding:15px 5%}
+ .container{padding:20px 14px}
+ .hero{padding:23px}
+}
 </style>
 </head>
 
 <body>
-<header>
-  <h1>MY FUTURE HUB</h1>
-  <p>พื้นที่เก็บผลงาน สู่อนาคตของฉัน 🎓</p>
+
+<header class="header">
+ <div class="logo">MY FUTURE HUB</div>
+ <div class="actions">
+  <span id="userLabel" class="small"></span>
+  <button id="logoutBtn" class="btn secondary hidden"
+  onclick="logout()">ออกจากระบบ</button>
+ </div>
 </header>
 
-<main>
-  <section class="card">
-    <h2>ยินดีต้อนรับ 👋</h2>
-    <p>จัดเก็บผลงานและเตรียม Portfolio สำหรับเข้ามหาวิทยาลัย</p>
-    <p id="status">กำลังตรวจสอบระบบ...</p>
-  </section>
+<!-- AUTH -->
+<section id="authSection" class="auth-wrap">
+ <h1>MY FUTURE HUB</h1>
+ <p>พื้นที่สร้างอนาคตและเก็บผลงานของคุณ</p>
 
-  <section class="card">
-    <h3>เมนูหลัก</h3>
-    <div class="menu">
-      <button onclick="selectCategory('ข้อมูลส่วนตัว')">👤<br>ข้อมูลส่วนตัว</button>
-      <button onclick="selectCategory('ผลงาน')">📁<br>ผลงาน</button>
-      <button onclick="selectCategory('เกียรติบัตร')">🏆<br>เกียรติบัตร</button>
-      <button onclick="selectCategory('กิจกรรม')">🎓<br>กิจกรรม</button>
-    </div>
-  </section>
+ <div id="message"></div>
 
-  <section class="card" id="formSection">
-    <h3 id="formTitle">เพิ่มข้อมูลส่วนตัว</h3>
+ <div class="auth-tabs">
+  <button class="btn" onclick="showAuth('login')">เข้าสู่ระบบ</button>
+  <button class="btn secondary" onclick="showAuth('register')">สมัครสมาชิก</button>
+ </div>
 
-    <label for="entryTitle">หัวข้อ</label>
-    <input id="entryTitle" placeholder="เช่น ประวัติการศึกษา">
+ <form id="authForm">
+  <div id="nameField" class="hidden">
+   <label>ชื่อ-นามสกุล</label>
+   <input id="fullName" placeholder="กรอกชื่อของคุณ">
+  </div>
 
-    <label for="entryDetail">รายละเอียด</label>
-    <textarea id="entryDetail" placeholder="กรอกรายละเอียดของคุณ"></textarea>
+  <label>อีเมล</label>
+  <input id="email" type="email"
+   placeholder="example@email.com" required>
 
-    <button class="primary" onclick="saveEntry()">บันทึกข้อมูล</button>
-  </section>
+  <label>รหัสผ่าน</label>
+  <input id="password" type="password"
+   placeholder="รหัสผ่านอย่างน้อย 6 ตัว" minlength="6" required>
 
-  <section class="card">
-    <h3>ผลงานของฉัน</h3>
-    <div id="list"></div>
-  </section>
+  <button class="btn full" id="authSubmit" type="submit">
+   เข้าสู่ระบบ
+  </button>
+ </form>
+
+ <p class="small" style="margin-top:15px">
+  MY FUTURE HUB | Student Portfolio
+ </p>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashboard" class="container hidden">
+
+ <section class="hero">
+  <p>WELCOME TO YOUR FUTURE</p>
+  <h1>สร้างอนาคตของคุณให้เป็นจริง ✨</h1>
+  <p>รวบรวมผลงาน กิจกรรม และความสำเร็จ
+  เพื่อเตรียมตัวสู่มหาวิทยาลัย</p>
+ </section>
+
+ <div class="grid">
+  <div class="stat">
+   <p>สมาชิก</p>
+   <h2>01</h2>
+   <p>บัญชีของคุณ</p>
+  </div>
+  <div class="stat">
+   <p>ผลงานทั้งหมด</p>
+   <h2 id="totalWorks">0</h2>
+   <p>Portfolio</p>
+  </div>
+  <div class="stat">
+   <p>สถานะ</p>
+   <h2 style="font-size:20px">ONLINE</h2>
+   <p>เชื่อมต่อระบบแล้ว</p>
+  </div>
+ </div>
+
+ <section class="panel">
+  <h2>👤 ข้อมูลสมาชิก</h2>
+  <label>ชื่อ-นามสกุล</label>
+  <input id="profileName" placeholder="ชื่อของคุณ">
+  <button class="btn" onclick="saveProfile()">บันทึกข้อมูล</button>
+ </section>
+
+ <section class="panel">
+  <h2>➕ เพิ่มผลงาน Portfolio</h2>
+
+  <form id="portfolioForm">
+   <label>ชื่อผลงาน</label>
+   <input id="workTitle" placeholder="เช่น เว็บไซต์ MY FUTURE HUB" required>
+
+   <label>หมวดหมู่</label>
+   <select id="workCategory">
+    <option>กิจกรรม</option>
+    <option>เกียรติบัตร</option>
+    <option>ผลงาน</option>
+    <option>จิตอาสา</option>
+    <option>ทักษะ</option>
+    <option>ทั่วไป</option>
+   </select>
+
+   <label>รายละเอียด</label>
+   <textarea id="workDescription"
+   placeholder="รายละเอียดของผลงาน"></textarea>
+
+   <label>ลิงก์รูปภาพ (ถ้ามี)</label>
+   <input id="workImage" type="url"
+   placeholder="https://example.com/image.jpg">
+
+   <button class="btn" type="submit">บันทึกผลงาน</button>
+  </form>
+ </section>
+
+ <section class="panel">
+  <h2>📁 ผลงานของฉัน</h2>
+  <div id="portfolioList" class="portfolio-list">
+   <p class="small">กำลังโหลด...</p>
+  </div>
+ </section>
+
 </main>
 
-<footer>
-  MY FUTURE HUB © 2026
-  <br>Student Portfolio Application
+<footer class="footer">
+ MY FUTURE HUB © 2026
+ <br>สร้างพื้นที่สำหรับอนาคตของคุณ
 </footer>
 
 <script>
-let currentCategory = "ข้อมูลส่วนตัว";
+// ========================================
+// 1. ตั้งค่า SUPABASE
+// ========================================
 
-function selectCategory(category){
-  currentCategory = category;
-  document.getElementById("formTitle").textContent =
-    "เพิ่ม" + category;
-  document.getElementById("formSection").scrollIntoView({
-    behavior:"smooth"
+// นำค่าจาก Supabase มาใส่ตรงนี้
+const SUPABASE_URL = "ใส่_PROJECT_URL";
+const SUPABASE_ANON_KEY = "ใส่_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+let authMode = "login";
+let currentUser = null;
+
+// ========================================
+// 2. ระบบข้อความ
+// ========================================
+
+function message(text){
+ const box = document.getElementById("message");
+ box.textContent = text;
+ box.style.display = "block";
+}
+
+function showAuth(mode){
+ authMode = mode;
+
+ document.getElementById("nameField")
+ .classList.toggle("hidden",mode !== "register");
+
+ document.getElementById("authSubmit").textContent =
+ mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+}
+
+// ========================================
+// 3. สมัครสมาชิก / เข้าสู่ระบบ
+// ========================================
+
+document.getElementById("authForm")
+.addEventListener("submit",async(e)=>{
+ e.preventDefault();
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const fullName = document.getElementById("fullName").value.trim();
+
+ const button = document.getElementById("authSubmit");
+ button.disabled = true;
+ button.textContent = "กำลังดำเนินการ...";
+
+ try{
+  let result;
+
+  if(authMode === "register"){
+   if(!fullName){
+    throw new Error("กรุณากรอกชื่อ-นามสกุล");
+   }
+
+   result = await db.auth.signUp({
+    email,
+    password,
+    options:{
+     data:{full_name:fullName}
+    }
+   });
+
+   if(result.error) throw result.error;
+
+   if(result.data.session){
+    message("สมัครสมาชิกสำเร็จ");
+   }else{
+    message("สมัครสำเร็จ กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี");
+   }
+
+  }else{
+   result = await db.auth.signInWithPassword({
+    email,password
+   });
+
+   if(result.error) throw result.error;
+  }
+
+ }catch(error){
+  message(error.message);
+ }finally{
+  button.disabled = false;
+  button.textContent =
+   authMode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
+ }
+});
+
+// ========================================
+// 4. ออกจากระบบ
+// ========================================
+
+async function logout(){
+ const {error} = await db.auth.signOut();
+ if(error) alert(error.message);
+}
+
+// ========================================
+// 5. ตรวจสอบสมาชิก
+// ========================================
+
+async function updateApp(session){
+ currentUser = session?.user || null;
+
+ const auth = document.getElementById("authSection");
+ const dashboard = document.getElementById("dashboard");
+ const logoutBtn = document.getElementById("logoutBtn");
+
+ if(currentUser){
+  auth.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
+
+  document.getElementById("userLabel").textContent =
+   currentUser.email;
+
+  await loadProfile();
+  await loadPortfolio();
+
+ }else{
+  auth.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+  logoutBtn.classList.add("hidden");
+  document.getElementById("userLabel").textContent = "";
+ }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event === "INITIAL_SESSION" ||
+    event === "SIGNED_IN" ||
+    event === "SIGNED_OUT" ||
+    event === "TOKEN_REFRESHED"){
+  setTimeout(()=>updateApp(session),0);
+ }
+});
+
+// ========================================
+// 6. โหลดข้อมูลสมาชิก
+// ========================================
+
+async function loadProfile(){
+ const {data,error} = await db
+  .from("profiles")
+  .select("*")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+ if(error){
+  console.error(error);
+  return;
+ }
+
+ document.getElementById("profileName").value =
+  data?.full_name || currentUser.user_metadata?.full_name || "";
+}
+
+async function saveProfile(){
+ const fullName =
+ document.getElementById("profileName").value.trim();
+
+ if(!fullName){
+  alert("กรุณากรอกชื่อ");
+  return;
+ }
+
+ const {error} = await db
+  .from("profiles")
+  .upsert({
+   id:currentUser.id,
+   full_name:fullName
   });
+
+ if(error){
+  alert(error.message);
+ }else{
+  alert("บันทึกข้อมูลสำเร็จ");
+ }
 }
 
-function getEntries(){
-  try{
-    return JSON.parse(localStorage.getItem("futureHub") || "[]");
-  }catch(error){
-    return [];
-  }
-}
+// ========================================
+// 7. เพิ่ม Portfolio
+// ========================================
 
-function saveEntry(){
-  const title = document.getElementById("entryTitle").value.trim();
-  const detail = document.getElementById("entryDetail").value.trim();
+document.getElementById("portfolioForm")
+.addEventListener("submit",async(e)=>{
+ e.preventDefault();
 
-  if(!title || !detail){
-    alert("กรุณากรอกหัวข้อและรายละเอียด");
-    return;
-  }
+ if(!currentUser) return;
 
-  const entries = getEntries();
+ const title = document.getElementById("workTitle").value.trim();
+ const category = document.getElementById("workCategory").value;
+ const description = document.getElementById("workDescription").value.trim();
+ const imageUrl = document.getElementById("workImage").value.trim();
 
-  entries.unshift({
-    id: Date.now() + Math.random(),
-    category: currentCategory,
-    title: title,
-    detail: detail,
-    date: new Date().toLocaleDateString("th-TH")
+ const button = e.submitter;
+ button.disabled = true;
+
+ try{
+  const {error} = await db.from("portfolios").insert({
+   user_id:currentUser.id,
+   title,
+   category,
+   description,
+   image_url:imageUrl
   });
 
-  try{
-    localStorage.setItem("futureHub",JSON.stringify(entries));
-    document.getElementById("entryTitle").value = "";
-    document.getElementById("entryDetail").value = "";
-    renderList();
-    alert("บันทึกข้อมูลเรียบร้อยแล้ว");
-  }catch(error){
-    alert("พื้นที่จัดเก็บข้อมูลไม่เพียงพอ");
+  if(error) throw error;
+
+  e.target.reset();
+  alert("เพิ่มผลงานเรียบร้อยแล้ว");
+  await loadPortfolio();
+
+ }catch(error){
+  alert(error.message);
+ }finally{
+  button.disabled = false;
+ }
+});
+
+// ========================================
+// 8. แสดง Portfolio
+// ========================================
+
+async function loadPortfolio(){
+ const list = document.getElementById("portfolioList");
+
+ const {data,error} = await db
+  .from("portfolios")
+  .select("*")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent = error.message;
+  return;
+ }
+
+ document.getElementById("totalWorks").textContent =
+  data.length;
+
+ list.replaceChildren();
+
+ if(data.length === 0){
+  const empty = document.createElement("p");
+  empty.className = "small";
+  empty.textContent = "ยังไม่มีผลงาน เริ่มเพิ่มผลงานแรกของคุณได้เลย";
+  list.appendChild(empty);
+  return;
+ }
+
+ data.forEach(item=>{
+  const card = document.createElement("article");
+  card.className = "portfolio-card";
+
+  if(item.image_url){
+   try{
+    const url = new URL(item.image_url);
+    if(url.protocol === "https:"){
+     const img = document.createElement("img");
+     img.src = url.href;
+     img.alt = item.title;
+     img.loading = "lazy";
+     card.appendChild(img);
+    }
+   }catch{}
   }
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = item.category || "ทั่วไป";
+
+  const heading = document.createElement("h3");
+  heading.textContent = item.title;
+
+  const desc = document.createElement("p");
+  desc.textContent = item.description || "ไม่มีรายละเอียด";
+
+  const date = document.createElement("p");
+  date.className = "small";
+  date.textContent =
+   new Date(item.created_at).toLocaleDateString("th-TH");
+
+  const del = document.createElement("button");
+  del.className = "btn danger";
+  del.textContent = "ลบผลงาน";
+  del.addEventListener("click",()=>deletePortfolio(item.id));
+
+  card.append(badge,heading,desc,date,del);
+  list.appendChild(card);
+ });
 }
 
-function deleteEntry(id){
-  if(!confirm("ต้องการลบข้อมูลนี้หรือไม่?")) return;
+// ========================================
+// 9. ลบ Portfolio
+// ========================================
 
-  const entries = getEntries().filter(item => item.id !== id);
-  localStorage.setItem("futureHub",JSON.stringify(entries));
-  renderList();
+async function deletePortfolio(id){
+ if(!confirm("ต้องการลบผลงานนี้หรือไม่?")) return;
+
+ const {error} = await db
+  .from("portfolios")
+  .delete()
+  .eq("id",id)
+  .eq("user_id",currentUser.id);
+
+ if(error){
+  alert(error.message);
+ }else{
+  await loadPortfolio();
+ }
 }
 
-function renderList(){
-  const list = document.getElementById("list");
-  const entries = getEntries();
-
-  list.replaceChildren();
-
-  if(entries.length === 0){
-    const empty = document.createElement("p");
-    empty.textContent = "ยังไม่มีข้อมูล เริ่มเพิ่มผลงานของคุณได้เลย";
-    list.appendChild(empty);
-    return;
-  }
-
-  entries.forEach(item => {
-    const box = document.createElement("div");
-    box.className = "entry";
-
-    const category = document.createElement("small");
-    category.textContent = item.category;
-
-    const heading = document.createElement("h4");
-    heading.textContent = item.title;
-
-    const detail = document.createElement("p");
-    detail.textContent = item.detail;
-
-    const date = document.createElement("small");
-    date.textContent = "วันที่บันทึก: " + item.date;
-
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "ลบข้อมูล";
-    del.onclick = () => deleteEntry(item.id);
-
-    box.append(category,heading,detail,date);
-    box.appendChild(document.createElement("br"));
-    box.appendChild(del);
-    list.appendChild(box);
-  });
-}
-
-renderList();
+// ========================================
+// 10. PWA
+// ========================================
 
 if("serviceWorker" in navigator){
-  window.addEventListener("load",async()=>{
-    try{
-      await navigator.serviceWorker.register("./service-worker.js");
-      document.getElementById("status").textContent =
-        "ระบบพร้อมใช้งาน";
-    }catch(error){
-      document.getElementById("status").textContent =
-        "เว็บไซต์ทำงานได้ แต่ระบบออฟไลน์ยังไม่พร้อม";
-    }
-  });
-}else{
-  document.getElementById("status").textContent =
-    "เบราว์เซอร์นี้ไม่รองรับ Service Worker";
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(error=>console.error(error));
+ });
 }
+
 </script>
 </body>
 </html>
