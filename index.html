@@ -3,159 +3,257 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1769e0">
 <meta name="description" content="MY FUTURE HUB Student Portfolio">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>MY FUTURE HUB</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5fb;
+  color:#183153;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5fb;
-  color: #183153;
+header{
+  background:linear-gradient(135deg,#1255c5,#55a5ff);
+  color:white;
+  padding:28px 20px;
+  border-radius:0 0 25px 25px;
 }
-header {
-  background: linear-gradient(135deg,#1769e0,#55a5ff);
-  color: white;
-  padding: 30px 20px;
-  border-radius: 0 0 25px 25px;
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{max-width:750px;margin:auto;padding:18px}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:17px;
+  margin-bottom:17px;
+  box-shadow:0 4px 15px #17345c12;
 }
-header h1 {
-  margin: 0 0 8px;
+.menu{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
-main {
-  padding: 20px;
-  max-width: 650px;
-  margin: auto;
+.menu button{
+  background:#eaf2ff;
+  color:#1769e0;
+  border:0;
+  padding:20px 8px;
+  border-radius:13px;
+  font-size:15px;
+  font-weight:bold;
 }
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
-  margin: 15px 0;
-  box-shadow: 0 3px 12px #0000000c;
+button{cursor:pointer}
+button:active{transform:scale(.98)}
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #d6dfed;
+  border-radius:10px;
+  margin:7px 0 12px;
+  font:inherit;
 }
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+textarea{min-height:85px;resize:vertical}
+.primary{
+  background:#1769e0;
+  color:white;
+  border:0;
+  padding:13px;
+  width:100%;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
 }
-button {
-  border: 0;
-  background: #e8f1ff;
-  color: #1769e0;
-  padding: 18px 8px;
-  border-radius: 12px;
-  font-size: 16px;
-  cursor: pointer;
+.entry{
+  background:#f5f8ff;
+  border:1px solid #e1eaf8;
+  padding:13px;
+  border-radius:11px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
 }
-input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccd8e8;
-  border-radius: 9px;
-  margin: 8px 0;
+.entry small{color:#1769e0;font-weight:bold}
+.entry p{white-space:pre-wrap}
+.delete{
+  background:#ffecec;
+  color:#d33;
+  border:0;
+  padding:8px 12px;
+  border-radius:8px;
 }
-.primary {
-  background: #1769e0;
-  color: white;
-  width: 100%;
-}
-.item {
-  padding: 12px;
-  border-bottom: 1px solid #eee;
-  overflow-wrap: anywhere;
-}
+footer{text-align:center;color:#789;padding:20px}
+.hidden{display:none}
+#status{font-size:13px;color:#547}
 </style>
 </head>
 
 <body>
 <header>
   <h1>MY FUTURE HUB</h1>
-  <p>พื้นที่เก็บผลงาน สู่อนาคตของฉัน</p>
+  <p>พื้นที่เก็บผลงาน สู่อนาคตของฉัน 🎓</p>
 </header>
 
 <main>
   <section class="card">
     <h2>ยินดีต้อนรับ 👋</h2>
-    <p>จัดเก็บผลงานและเตรียม Portfolio เข้ามหาวิทยาลัย</p>
+    <p>จัดเก็บผลงานและเตรียม Portfolio สำหรับเข้ามหาวิทยาลัย</p>
+    <p id="status">กำลังตรวจสอบระบบ...</p>
   </section>
 
   <section class="card">
     <h3>เมนูหลัก</h3>
     <div class="menu">
-      <button onclick="showForm('ข้อมูลส่วนตัว')">👤 ข้อมูลส่วนตัว</button>
-      <button onclick="showForm('ผลงาน')">📁 ผลงาน</button>
-      <button onclick="showForm('เกียรติบัตร')">🏆 เกียรติบัตร</button>
-      <button onclick="showForm('กิจกรรม')">🎓 กิจกรรม</button>
+      <button onclick="selectCategory('ข้อมูลส่วนตัว')">👤<br>ข้อมูลส่วนตัว</button>
+      <button onclick="selectCategory('ผลงาน')">📁<br>ผลงาน</button>
+      <button onclick="selectCategory('เกียรติบัตร')">🏆<br>เกียรติบัตร</button>
+      <button onclick="selectCategory('กิจกรรม')">🎓<br>กิจกรรม</button>
     </div>
   </section>
 
-  <section class="card">
-    <h3 id="formTitle">เพิ่มข้อมูล</h3>
-    <input id="entry" placeholder="กรอกข้อมูลที่ต้องการบันทึก">
+  <section class="card" id="formSection">
+    <h3 id="formTitle">เพิ่มข้อมูลส่วนตัว</h3>
+
+    <label for="entryTitle">หัวข้อ</label>
+    <input id="entryTitle" placeholder="เช่น ประวัติการศึกษา">
+
+    <label for="entryDetail">รายละเอียด</label>
+    <textarea id="entryDetail" placeholder="กรอกรายละเอียดของคุณ"></textarea>
+
     <button class="primary" onclick="saveEntry()">บันทึกข้อมูล</button>
   </section>
 
   <section class="card">
-    <h3>ข้อมูลที่บันทึกไว้</h3>
+    <h3>ผลงานของฉัน</h3>
     <div id="list"></div>
   </section>
 </main>
 
+<footer>
+  MY FUTURE HUB © 2026
+  <br>Student Portfolio Application
+</footer>
+
 <script>
 let currentCategory = "ข้อมูลส่วนตัว";
 
-function showForm(category) {
+function selectCategory(category){
   currentCategory = category;
   document.getElementById("formTitle").textContent =
     "เพิ่ม" + category;
+  document.getElementById("formSection").scrollIntoView({
+    behavior:"smooth"
+  });
 }
 
-function saveEntry() {
-  const input = document.getElementById("entry");
-  const value = input.value.trim();
+function getEntries(){
+  try{
+    return JSON.parse(localStorage.getItem("futureHub") || "[]");
+  }catch(error){
+    return [];
+  }
+}
 
-  if (!value) {
-    alert("กรุณากรอกข้อมูลก่อน");
+function saveEntry(){
+  const title = document.getElementById("entryTitle").value.trim();
+  const detail = document.getElementById("entryDetail").value.trim();
+
+  if(!title || !detail){
+    alert("กรุณากรอกหัวข้อและรายละเอียด");
     return;
   }
 
-  const entries = JSON.parse(
-    localStorage.getItem("futureHub") || "[]"
-  );
+  const entries = getEntries();
 
-  entries.push({
+  entries.unshift({
+    id: Date.now() + Math.random(),
     category: currentCategory,
-    value: value
+    title: title,
+    detail: detail,
+    date: new Date().toLocaleDateString("th-TH")
   });
 
-  localStorage.setItem("futureHub", JSON.stringify(entries));
-  input.value = "";
+  try{
+    localStorage.setItem("futureHub",JSON.stringify(entries));
+    document.getElementById("entryTitle").value = "";
+    document.getElementById("entryDetail").value = "";
+    renderList();
+    alert("บันทึกข้อมูลเรียบร้อยแล้ว");
+  }catch(error){
+    alert("พื้นที่จัดเก็บข้อมูลไม่เพียงพอ");
+  }
+}
+
+function deleteEntry(id){
+  if(!confirm("ต้องการลบข้อมูลนี้หรือไม่?")) return;
+
+  const entries = getEntries().filter(item => item.id !== id);
+  localStorage.setItem("futureHub",JSON.stringify(entries));
   renderList();
 }
 
-function renderList() {
-  const entries = JSON.parse(
-    localStorage.getItem("futureHub") || "[]"
-  );
-
+function renderList(){
   const list = document.getElementById("list");
-  list.innerHTML = "";
+  const entries = getEntries();
+
+  list.replaceChildren();
+
+  if(entries.length === 0){
+    const empty = document.createElement("p");
+    empty.textContent = "ยังไม่มีข้อมูล เริ่มเพิ่มผลงานของคุณได้เลย";
+    list.appendChild(empty);
+    return;
+  }
 
   entries.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "item";
-    div.textContent = item.category + " : " + item.value;
-    list.appendChild(div);
+    const box = document.createElement("div");
+    box.className = "entry";
+
+    const category = document.createElement("small");
+    category.textContent = item.category;
+
+    const heading = document.createElement("h4");
+    heading.textContent = item.title;
+
+    const detail = document.createElement("p");
+    detail.textContent = item.detail;
+
+    const date = document.createElement("small");
+    date.textContent = "วันที่บันทึก: " + item.date;
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "ลบข้อมูล";
+    del.onclick = () => deleteEntry(item.id);
+
+    box.append(category,heading,detail,date);
+    box.appendChild(document.createElement("br"));
+    box.appendChild(del);
+    list.appendChild(box);
   });
 }
 
 renderList();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",async()=>{
+    try{
+      await navigator.serviceWorker.register("./service-worker.js");
+      document.getElementById("status").textContent =
+        "ระบบพร้อมใช้งาน";
+    }catch(error){
+      document.getElementById("status").textContent =
+        "เว็บไซต์ทำงานได้ แต่ระบบออฟไลน์ยังไม่พร้อม";
+    }
+  });
+}else{
+  document.getElementById("status").textContent =
+    "เบราว์เซอร์นี้ไม่รองรับ Service Worker";
+}
 </script>
 </body>
 </html>
