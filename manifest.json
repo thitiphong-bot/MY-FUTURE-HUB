@@ -1,0 +1,20 @@
+
+{
+  "name": "MY FUTURE HUB",
+  "short_name": "Future Hub",
+  "description": "Student Portfolio Application",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5fb",
+  "theme_color": "#1769e0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
