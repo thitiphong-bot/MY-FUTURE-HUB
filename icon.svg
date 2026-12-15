@@ -1,0 +1,19 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100"
+        fill="#1769e0"/>
+  <path d="M110 130h292v48H110z"
+        fill="white"/>
+  <path d="M110 220h292v48H110z"
+        fill="white"/>
+  <path d="M110 310h180v48H110z"
+        fill="white"/>
+  <circle cx="370" cy="360" r="65"
+          fill="#55a5ff"/>
+  <path d="M340 360l20 20 40-45"
+        fill="none" stroke="white"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
